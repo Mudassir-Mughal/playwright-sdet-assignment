@@ -2,7 +2,7 @@ export class WeatherApi {
 
     constructor(request) {
         this.request = request;
-        this.baseURL = 'https://api.openweathermap.org/data/2.5/weather';
+        this.baseURL = process.env.BASE_URL_WEATHER;
     }
 
     async getWeather(city, apiKey) {

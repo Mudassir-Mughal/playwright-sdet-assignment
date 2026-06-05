@@ -1,3 +1,6 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
 export class LoginPage {
     constructor(page) {
         this.page = page;
@@ -7,7 +10,7 @@ export class LoginPage {
         this.loginButton = page.locator('[data-test="login-button"]');
     }
     async gotoLoginPage() { 
-        await this.page.goto('https://www.saucedemo.com/'); 
+        await this.page.goto(process.env.BASE_URL); 
     }
 
     async login(username, password) {

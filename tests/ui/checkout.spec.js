@@ -4,6 +4,7 @@ import { LoginPage } from '../../pages/LoginPage.js';
 import { InventoryPage } from '../../pages/InventoryPage.js';
 import { CartPage } from '../../pages/CartPage.js';
 import { CheckoutPage }  from '../../pages/CheckoutPage.js';
+import { userData } from '../../test-data/userData.js';
 
 test('User places an order successfully', async ({ page }) => {
 
@@ -15,8 +16,8 @@ test('User places an order successfully', async ({ page }) => {
     await loginPage.gotoLoginPage();
 
     await loginPage.login(
-        'standard_user',
-        'secret_sauce'
+        userData.username,
+        userData.password
     );
 
     await inventoryPage.addProductToCart();

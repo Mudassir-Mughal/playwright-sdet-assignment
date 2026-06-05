@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage.js';
+import { userData } from '../../test-data/userData.js';
 
 test('User logs in successfully', async ({ page }) => {
 
@@ -8,9 +9,9 @@ test('User logs in successfully', async ({ page }) => {
     await loginPage.gotoLoginPage();
 
     await loginPage.login(
-        'standard_user',
-        'secret_sauce'
-    );
+    userData.username,
+    userData.password
+);
 
     await expect(page).toHaveURL(/inventory/);
 });
